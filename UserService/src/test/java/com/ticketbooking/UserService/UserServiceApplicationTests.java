@@ -32,10 +32,25 @@ class UserServiceApplicationTests {
 			@Autowired WebApplicationContext context, @Autowired JdbcTemplate db) throws Exception {
 		MockMvc mvc = MockMvcBuilders.webAppContextSetup(context).build();
 		String body = """
-				{"fullName":"  Ada Lovelace  ","email":"Ada@example.org","password":"sample password"}
+				{"fullName":"  Ada Lovelace  ","email":"Ada@example.org","password":"sample password",
+				 "gender":"FEMALE","phoneNumber":"9876543210","dateOfBirth":"1996-01-01","age":30,
+				 "address":{"city":"Pune","state":"Maharashtra","pinCode":"411001"}}
 				""";
+		for (String invalid : new String[]{"\"gender\":null", "\"age\":17", "\"age\":101",
+				"\"phoneNumber\":\"1234567890\"", "\"dateOfBirth\":\"2999-01-01\"",
+				"\"address\":{\"city\":\"Pune\",\"state\":\"MH\",\"pinCode\":\"000000\"}"}) {
+			String request = "{\"fullName\":\"Ada\",\"email\":\"ada@example.org\",\"password\":\"test\","
+					+ (invalid.startsWith("\"gender\"") ? "" : "\"gender\":\"OTHER\",") + invalid + "}";
+			mvc.perform(post("/v1/api/user").contentType("application/json").content(request))
+					.andExpect(status().isBadRequest());
+		}
 		mvc.perform(post("/v1/api/user").contentType("application/json").content(body))
 				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.gender").value("FEMALE"))
+				.andExpect(jsonPath("$.address.city").value("Pune"))
+				.andExpect(jsonPath("$.phoneNumber").value("9876543210"))
+				.andExpect(jsonPath("$.age").value(30))
+				.andExpect(jsonPath("$.dateOfBirth").value("1996-01-01"))
 				.andExpect(jsonPath("$.id").exists())
 				.andExpect(jsonPath("$.fullName").value("Ada Lovelace"))
 				.andExpect(jsonPath("$.email").value("ada@example.org"))

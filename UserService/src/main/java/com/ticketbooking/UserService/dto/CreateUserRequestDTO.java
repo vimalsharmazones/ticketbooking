@@ -1,13 +1,16 @@
 package com.ticketbooking.UserService.dto;
 
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import com.ticketbooking.UserService.entity.Address;
+import com.ticketbooking.UserService.enums.Gender;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -27,4 +30,20 @@ public class CreateUserRequestDTO {
     @NotBlank
     @Size(max = 1024)
     private String password;
+
+    @NotNull
+    private Gender gender;
+
+    @Pattern(regexp = "^[6-9][0-9]{9}$", message = "Invalid mobile number")
+    private String phoneNumber;
+
+    @Past
+    private LocalDate dateOfBirth;
+
+    @Min(18)
+    @Max(100)
+    private Integer age;
+
+    @Valid
+    private Address address;
 }

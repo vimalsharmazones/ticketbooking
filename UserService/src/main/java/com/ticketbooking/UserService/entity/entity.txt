@@ -1,0 +1,24 @@
+
+    Address
+        city    - no null
+        state   - no null
+        pinCode - only Pincode
+
+    User
+        id          - Primary Key
+        fullName    - 120, no null,
+
+        email       - 254, no null unique
+
+       passwordHash - no size, no add in JSON, no null in DB
+
+        createdAt   - no null, no updatable
+
+        updatedAt   - no null
+
+        phoneNumber - no size
+
+        dateOfBirth - only past date
+        age         - 18 to 100
+        gender      - no null, Enum Gender
+        address     - Address object

@@ -3,6 +3,7 @@ package com.ticketbooking.UserService.service;
 import com.ticketbooking.UserService.dto.CreateUserRequestDTO;
 import com.ticketbooking.UserService.dto.UpdateUserRequestDTO;
 import com.ticketbooking.UserService.entity.User;
+import com.ticketbooking.UserService.mapper.UserMapper;
 import com.ticketbooking.UserService.repository.UserRepository;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
@@ -49,8 +50,7 @@ public class UserService {
     @Transactional
     public User updateUser(UUID id, UpdateUserRequestDTO request) {
         User user = requireUser(id);
-        user.updateProfile(request.fullName(), request.email(), request.gender(),
-                request.phoneNumber(), request.dateOfBirth(), request.age(), request.address());
+        UserMapper.updateEntity(user, request);
         try {
             userRepository.flush();
         } catch (DataIntegrityViolationException ex) {
@@ -66,9 +66,7 @@ public class UserService {
 
     public User createNewUser(CreateUserRequestDTO user) {
 
-        User newUser = new User(user.getFullName(),
-                user.getEmail(), encoder.encode(user.getPassword()), user.getGender(),
-                user.getPhoneNumber(), user.getDateOfBirth(), user.getAge(), user.getAddress());
+        User newUser = UserMapper.toEntity(user, encoder.encode(user.getPassword()));
         try {
             return userRepository.saveAndFlush(newUser);
         } catch (DataIntegrityViolationException ex) {

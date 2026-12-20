@@ -76,13 +76,3 @@ public class UserService {
         }
     }
 }
-
-@Validated
-@RestController
-public class UserController {
-
-    @GetMapping("/users/{id}")
-    public void getUser(
-            @PathVariable @Positive Long id) {
-    }
-}

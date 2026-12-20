@@ -1,4 +1,9 @@
 package com.ticketbooking.UserService.repository;
 
-public interface RoleRepository {
+import com.ticketbooking.UserService.entity.Role;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.UUID;
+
+public interface RoleRepository extends JpaRepository<Role, UUID> {
 }

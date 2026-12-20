@@ -1,6 +1,6 @@
 package com.ticketbooking.UserService.enums;
 
-public enum RollType {
+public enum RoleType {
     USER,
     ADMIN,
     ORGANIZER,

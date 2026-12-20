@@ -65,7 +65,6 @@ public class UserService {
     }
 
     public User createNewUser(CreateUserRequestDTO user) {
-
         User newUser = UserMapper.toEntity(user, encoder.encode(user.getPassword()));
         try {
             return userRepository.saveAndFlush(newUser);
@@ -75,5 +74,15 @@ public class UserService {
             }
             throw ex;
         }
+    }
+}
+
+@Validated
+@RestController
+public class UserController {
+
+    @GetMapping("/users/{id}")
+    public void getUser(
+            @PathVariable @Positive Long id) {
     }
 }

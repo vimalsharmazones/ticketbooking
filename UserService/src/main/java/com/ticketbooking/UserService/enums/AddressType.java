@@ -1,6 +1,6 @@
 package com.ticketbooking.UserService.enums;
 
-public enum Address {
+public enum AddressType {
     HOME,
     WORK,
     OTHER

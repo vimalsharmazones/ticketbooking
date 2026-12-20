@@ -1,9 +1,8 @@
 package com.ticketbooking.UserService.entity;
 
-
+import com.ticketbooking.UserService.enums.RoleType;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -24,12 +23,12 @@ public class Role {
     private UUID id;
 
     @NotNull
-    @Size(max = 50)
     @Column(
             nullable = false,
             length = 50,
             unique = true)
-    private RoleTpye name;
+    @Enumerated(EnumType.STRING)
+    private RoleType name;
 
     @Column(
             length = 255
@@ -49,7 +48,12 @@ public class Role {
     )
     private Instant updatedAt;
 
-    public Role(String name, String description) {
+    public Role(RoleType name, String description) {
+        this.name = name;
+        this.description = description;
+    }
+
+    public void updateUser(RoleType name, String description) {
         this.name = name;
         this.description = description;
     }

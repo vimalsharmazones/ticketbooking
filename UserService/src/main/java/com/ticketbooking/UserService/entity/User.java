@@ -99,6 +99,6 @@ public class User {
         this.phoneNumber = phoneNumber;
         this.dateOfBirth = dateOfBirth;
         this.age = age;
-        this.address = address;
+        if (address != null) this.address = address;
     }
 }

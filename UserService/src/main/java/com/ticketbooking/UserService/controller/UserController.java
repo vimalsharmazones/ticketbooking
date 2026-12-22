@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/v1/api/user")
+@RequestMapping("/api/v1/user")
 public class UserController {
     private final UserService userService;
 
@@ -33,7 +33,6 @@ public class UserController {
                 .status(HttpStatus.CREATED)
                 .body(newUser);
     }
-
 
     @ExceptionHandler(ResponseStatusException.class)
     public ProblemDetail handleResponseStatusException(ResponseStatusException exception) {
@@ -53,11 +52,11 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
-    @GetMapping("/all")
-    public PagedModel<User> getUsers(
-            @RequestParam(defaultValue = "0") @Min(0) int page,
+    @GetMapping("/page")
+    public PagedModel<User> getUserPage(
+            @RequestParam(defaultValue = "1") @Min(1) int page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
-        return new PagedModel<>(userService.getUsers(page, size));
+        return new PagedModel<>(userService.getUsers(page - 1, size));
     }
 
     @PutMapping("/{id}")

@@ -1,7 +1,7 @@
 package com.ticketbooking.UserService.dto;
 
-import com.ticketbooking.UserService.entity.Address;
 import com.ticketbooking.UserService.enums.Gender;
+import com.ticketbooking.UserService.entity.Address;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 

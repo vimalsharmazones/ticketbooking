@@ -65,7 +65,6 @@ public class UserService {
     }
 
     public User createNewUser(CreateUserRequestDTO user) {
-
         User newUser = UserMapper.toEntity(user, encoder.encode(user.getPassword()));
         try {
             return userRepository.saveAndFlush(newUser);

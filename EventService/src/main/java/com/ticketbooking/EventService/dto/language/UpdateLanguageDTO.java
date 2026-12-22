@@ -1,4 +1,4 @@
-package com.ticketbooking.EventService.dto;
+package com.ticketbooking.EventService.dto.language;
 
 import jakarta.validation.constraints.NotBlank;
 

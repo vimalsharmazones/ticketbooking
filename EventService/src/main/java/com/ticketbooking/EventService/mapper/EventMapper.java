@@ -1,7 +1,9 @@
 package com.ticketbooking.EventService.mapper;
 
+import com.ticketbooking.EventService.dto.category.CategorySummary;
 import com.ticketbooking.EventService.dto.event.CreateEventDTO;
 import com.ticketbooking.EventService.dto.event.EventResponse;
+import com.ticketbooking.EventService.dto.language.LanguageSummary;
 import com.ticketbooking.EventService.entity.Category;
 import com.ticketbooking.EventService.entity.Event;
 import com.ticketbooking.EventService.entity.Language;
@@ -30,9 +32,9 @@ public class EventMapper {
         Category category = event.getCategory();
         return new EventResponse(
                 event.getId(), event.getTitle(), event.getDescription(),
-                new EventResponse.Reference(category.getId(), category.getName()),
+                new CategorySummary(category.getId(), category.getName()),
                 event.getLanguages().stream()
-                        .map(language -> new EventResponse.Reference(language.getId(), language.getName()))
+                        .map(language -> new LanguageSummary(language.getId(), language.getName()))
                         .collect(Collectors.toSet()),
                 event.getDurationMinutes(), event.getAgeRestriction(),
                 event.getPostUrl(),

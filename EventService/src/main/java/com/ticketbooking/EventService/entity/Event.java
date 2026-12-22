@@ -72,10 +72,10 @@ public class Event {
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "poster_id", unique = true)
-    private EventPoster poster;
+    private EventPoster eventPoster;
 
     public String getPostUrl() {
-        return poster == null ? null : poster.getUrl();
+        return eventPoster == null ? null : eventPoster.getUrl();
     }
 
     @CreationTimestamp

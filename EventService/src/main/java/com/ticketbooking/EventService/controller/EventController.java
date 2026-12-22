@@ -25,7 +25,9 @@ public class EventController {
 
     @PostMapping
     public ResponseEntity<EventResponse> createEvent(@Valid @RequestBody CreateEventDTO eventDTO) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(eventService.createEvent(eventDTO));
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(eventService.createEvent(eventDTO));
     }
 
     @GetMapping

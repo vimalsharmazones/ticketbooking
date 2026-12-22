@@ -1,7 +1,7 @@
 package com.ticketbooking.EventService.controller;
 
-import com.ticketbooking.EventService.dto.CreateLanguageDTO;
-import com.ticketbooking.EventService.dto.UpdateLanguageDTO;
+import com.ticketbooking.EventService.dto.language.CreateLanguageDTO;
+import com.ticketbooking.EventService.dto.language.UpdateLanguageDTO;
 import com.ticketbooking.EventService.entity.Language;
 import com.ticketbooking.EventService.service.LanguageService;
 import jakarta.validation.Valid;
@@ -27,7 +27,7 @@ public class LanguageController {
     }
 
     @PostMapping
-    public ResponseEntity<Language> createLanguage( @Valid @RequestBody CreateLanguageDTO languageDTO) {
+    public ResponseEntity<Language> createLanguage(@Valid @RequestBody CreateLanguageDTO languageDTO) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(languageService.createLanguage(languageDTO));
@@ -57,7 +57,6 @@ public class LanguageController {
         languageService.deleteLanguage(id);
         return ResponseEntity.noContent().build();
     }
-
 
 
 }

@@ -1,7 +1,7 @@
 package com.ticketbooking.EventService.service;
 
-import com.ticketbooking.EventService.dto.CreateLanguageDTO;
-import com.ticketbooking.EventService.dto.UpdateLanguageDTO;
+import com.ticketbooking.EventService.dto.language.CreateLanguageDTO;
+import com.ticketbooking.EventService.dto.language.UpdateLanguageDTO;
 import com.ticketbooking.EventService.entity.Language;
 import com.ticketbooking.EventService.mapper.LanguageMapper;
 import com.ticketbooking.EventService.repository.LanguageRepository;
@@ -35,21 +35,21 @@ public class LanguageService {
                     "Conflict in Data"
             );
         }
-        return  language;
+        return language;
     }
 
     public Page<Language> getLanguagePage(int page, int size) {
         return languageRepository.findAll(
-                PageRequest.of(page -1, size)
+                PageRequest.of(page - 1, size)
         );
     }
 
     public Optional<Language> getLanguageById(UUID id) {
-        return  languageRepository.findById(id);
+        return languageRepository.findById(id);
     }
 
     private Language getLanguageByIdOrThrow(UUID id) {
-        return  languageRepository.findById(id)
+        return languageRepository.findById(id)
                 .orElseThrow(
                         () -> new ResponseStatusException(
                                 HttpStatus.NOT_FOUND,
@@ -65,12 +65,12 @@ public class LanguageService {
         try {
             languageRepository.flush();
         } catch (DataIntegrityViolationException ex) {
-            throw  new ResponseStatusException(
+            throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "conflict in Language data"
             );
         }
-        return  language;
+        return language;
     }
 
     @Transactional

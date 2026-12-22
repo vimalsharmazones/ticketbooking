@@ -1,5 +1,7 @@
 package com.ticketbooking.EventService.dto.event;
 
+import com.ticketbooking.EventService.dto.category.CategorySummary;
+import com.ticketbooking.EventService.dto.language.LanguageSummary;
 import com.ticketbooking.EventService.enums.AgeRestriction;
 
 import java.time.Instant;
@@ -10,13 +12,11 @@ public record EventResponse(
         UUID id,
         String title,
         String description,
-        Reference category,
-        Set<Reference> languages,
+        CategorySummary category,
+        Set<LanguageSummary> languages,
         Integer durationMinutes,
         AgeRestriction ageRestriction,
         String posterPath,
         Instant createdAt,
         Instant updatedAt
-) {
-    public record Reference(UUID id, String name) {}
-}
+) {}

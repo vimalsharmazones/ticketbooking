@@ -26,17 +26,17 @@ import java.util.UUID;
 @Service
 @Transactional(readOnly = true)
 public class EventService {
-    private final PosterService posters;
+    private final PosterService posterService;
     private final EventRepository eventRepository;
     private final CategoryRepository categoryRepository;
     private final LanguageRepository languageRepository;
 
     public EventService(
-            PosterService posters,
+            PosterService posterService,
             EventRepository eventRepository,
             CategoryRepository categoryRepository,
             LanguageRepository languageRepository) {
-        this.posters = posters;
+        this.posterService = posterService;
         this.eventRepository = eventRepository;
         this.categoryRepository = categoryRepository;
         this.languageRepository = languageRepository;
@@ -44,9 +44,14 @@ public class EventService {
 
     @Transactional
     public EventResponse createEvent(CreateEventDTO dto) {
-        Event event = EventMapper.toEntity(dto, requireCategory(dto.categoryId()), requireLanguages(dto.languageIds()));
-        if (dto.posterId() != null) event.setPoster(posters.get(dto.posterId()));
-        return save(event);
+        Category category = requireCategory(dto.categoryId());
+        List<Language> languageList = requireLanguages(dto.languageIds());
+
+        Event event = EventMapper.toEntity(dto, category, languageList);
+
+        if (dto.posterId() != null)
+            event.setEventPoster(posterService.get(dto.posterId()));
+        return saveEvent(event);
     }
 
     public Optional<EventResponse> getEventById(UUID id) {
@@ -54,7 +59,7 @@ public class EventService {
     }
 
     public Page<EventResponse> getEventPage(int page, int size) {
-        PageRequest request = PageRequest.of(page - 1, size, Sort.by("createdAt", "id").descending());
+        PageRequest request = PageRequest.of(page - 1, size, Sort.by("createdAt", "title").descending());
         return eventRepository.findAll(request).map(EventMapper::toResponse);
     }
 
@@ -62,8 +67,10 @@ public class EventService {
     public EventResponse updateEvent(UUID id, CreateEventDTO dto) {
         Event event = requireEvent(id);
         EventMapper.updateEvent(event, dto, requireCategory(dto.categoryId()), requireLanguages(dto.languageIds()));
-        if (dto.posterId() != null) event.setPoster(posters.get(dto.posterId()));
-        return save(event);
+        if (dto.posterId() != null) {
+            event.setEventPoster(posterService.get(dto.posterId()));
+        }
+        return saveEvent(event);
     }
 
     @Transactional
@@ -77,7 +84,7 @@ public class EventService {
         }
     }
 
-    private EventResponse save(Event event) {
+    private EventResponse saveEvent(Event event) {
         try {
             return EventMapper.toResponse(eventRepository.saveAndFlush(event));
         } catch (DataIntegrityViolationException ex) {

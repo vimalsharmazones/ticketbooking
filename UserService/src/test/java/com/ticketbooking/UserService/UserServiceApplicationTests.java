@@ -34,14 +34,19 @@ class UserServiceApplicationTests {
 		String body = """
 				{"fullName":"  Ada Lovelace  ","email":"Ada@example.org","password":"sample password",
 				 "gender":"FEMALE","phoneNumber":"9876543210","dateOfBirth":"1996-01-01","age":30,
-				 "address":{"city":"Pune","state":"Maharashtra","pinCode":"411001"}}
+				 "address":{"addressLine1":"123 Main Street","addressType":"HOME","city":"Pune","state":"Maharashtra","pinCode":"411001"}}
 				""";
-		for (String invalid : new String[]{"\"gender\":null", "\"age\":17", "\"age\":101",
-				"\"phoneNumber\":\"1234567890\"", "\"dateOfBirth\":\"2999-01-01\"",
-				"\"address\":{\"city\":\"Pune\",\"state\":\"MH\",\"pinCode\":\"000000\"}"}) {
-			String request = "{\"fullName\":\"Ada\",\"email\":\"ada@example.org\",\"password\":\"test\","
-					+ (invalid.startsWith("\"gender\"") ? "" : "\"gender\":\"OTHER\",") + invalid + "}";
-			mvc.perform(post("/v1/api/user").contentType("application/json").content(request))
+		for (String request : new String[]{
+                body.replace("\"FEMALE\"", "null"),
+                body.replace(":30", ":17"),
+                body.replace(":30", ":101"),
+                body.replace("9876543210", "1234567890"),
+                body.replace("1996-01-01", "2999-01-01"),
+                body.replace("411001", "000000"),
+                body.replace("123 Main Street", "short"),
+                body.replace("\"HOME\"", "null")
+        }) {
+            mvc.perform(post("/v1/api/user").contentType("application/json").content(request))
 					.andExpect(status().isBadRequest());
 		}
 		mvc.perform(post("/v1/api/user").contentType("application/json").content(body))

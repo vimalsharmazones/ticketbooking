@@ -63,3 +63,6 @@ logs/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+/client-app/node_modules/
+/client-app/dist/

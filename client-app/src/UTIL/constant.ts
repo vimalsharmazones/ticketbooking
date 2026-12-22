@@ -1,0 +1,13 @@
+export const routes = { user: '/user', role: '/role' } as const
+export const pageSizes = [5, 10, 20, 50, 100]
+export const defaultPageSize = 20
+export const noticeDuration = 5000
+export const userColumns = ['User', 'Mobile', 'Gender', 'Age', 'Joined', 'Actions']
+export const notices = { Create: 'User created.', Edit: 'Changes saved.', Delete: 'User deleted.' }
+export const limits = { name: 120, email: 254, password: 1024, minAge: 18, maxAge: 100, minAddress: 13, address: 254, location: 255 }
+export const patterns = { required: String.raw`.*\S.*`, phone: '[6-9][0-9]{9}', pin: '[1-9][0-9]{5}' }
+export const dateLocale = 'en-GB'
+export const inputDateLocale = 'sv-SE'
+export const defaultAddressType = 'HOME'
+export const addressTypes = ['HOME', 'WORK', 'OTHER'] as const
+export const genders = ['MALE', 'FEMALE', 'OTHER'] as const

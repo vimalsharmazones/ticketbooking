@@ -1,0 +1,87 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 14px/1.5 "Segoe UI", sans-serif; color: #17243d; background: #f5f7fb }
+.wrap { width: min(1120px,92%); margin: auto }
+header { background: #142440; color: white }
+header .wrap, .row, h2, footer, button, .person { display: flex; align-items: center; gap: 10px }
+header .wrap { height: 70px; font-size: 20px; font-weight: 700; letter-spacing: -.6px }
+.logo, .avatar, .art { display: grid; place-items: center; border-radius: 50%; background: #eaf0ff; color: #3159d6 }
+.logo { background: #486dff; color: white; width: 36px; height: 36px; border-radius: 10px }
+.logo svg { transform: rotate(-25deg); width: 23px; height: 23px }
+.divider { height: 22px; border-left: 1px solid #43516a; margin: 0 9px }
+small, p, footer { color: #63728b }
+small { display: block; font-size: 13px; font-weight: 400; letter-spacing: normal }
+header small { color: #c6d1ea }
+main.wrap { margin: 48px auto }
+.row { justify-content: space-between }
+h1,h2,p { margin: 0 }
+h1 { letter-spacing: -1.2px; font-size: 32px }
+h2 { font-size: 17px; letter-spacing: -.3px }
+p { margin-top: 4px; overflow-wrap: anywhere }
+button, input, select { font: inherit; color: inherit; background: white; border: 1px solid #dce2ed; border-radius: 8px; padding: 8px }
+button { display: inline-flex; justify-content: center; cursor: pointer; font-weight: 600; color: #53647e; gap: 7px }
+svg { height: 17px; width: 17px }
+button:hover { background: #edf2ff; color: #264ad0 }
+button:disabled { opacity: .4; cursor: default }
+.primary,.danger { background: #3458df; border: none; color: white; padding: 11px 18px; white-space: nowrap }
+.primary:hover { background: #2545bf; color: white }
+.danger,.danger:hover { background: #be2845; color: white }
+section, dialog { background: white; border: 1px solid #e0e6f0; border-radius: 15px; box-shadow: 0 4px 16px #1d346207 }
+section { margin-top: 28px; overflow: hidden }
+.toolbar, footer { padding: 16px 24px }
+.toolbar { border-bottom: 1px solid #edf0f5 }
+.toolbar svg { color: #52658b }
+.count { background: #edf2ff; color: #3354cc; font-size: 13px; padding: 2px 9px; border-radius: 20px }
+.center { display: grid; justify-items: center; align-content: center; min-height: 340px; padding: 24px; text-align: center }
+.art { width: 68px; height: 68px; margin-bottom: 22px; box-shadow: 0 0 0 9px #f6f8ff }
+.art svg { width: 30px; height: 30px }
+.link, td button { border: none }
+.link { color: #3156d3; margin-top: 12px }
+.scroll { overflow: auto }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; text-align: left }
+th,td { padding: 14px 18px }
+th { background: #f8faff; color: #61728a; font-size: 12px }
+td { border-top: 1px solid #edf0f5 }
+td:last-child, th:last-child { text-align: right }
+.remove:hover { color: #bc2047; background: #fff1f3 }
+.avatar { width: 36px; height: 36px; font-weight: 700 }
+footer { border-top: 1px solid #edf0f5; justify-content: flex-end; font-size: 13px; flex-wrap: wrap }
+footer label { margin-right: auto }
+footer select { margin-left: 5px; padding: 6px }
+dialog { width: min(490px,94%); color: inherit; padding: 24px }
+dialog::backdrop { background: #0e19366b }
+.fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 18px }
+.wide { grid-column: 1/-1 }
+h3.wide { margin: 4px 0 0; border-top: 1px solid #edf0f5; padding-top: 14px }
+dialog:has(.fields) { width: min(620px,94%) }
+.fields label { font-size: 13px; font-weight: 600 }
+.fields label:has(input:is([name=fullName],[type=email],[type=password])) { grid-column: 1/-1 }
+.fields input,.fields select { display: block; width: 100%; height: 40px; margin-top: 4px; font-size: 14px; font-weight: 400 }
+dialog footer { padding: 18px 0 0; margin-top: 22px }
+dialog p, [role=alert], p[role=status] { margin-top: 16px }
+[role=alert] { color: #b12245 }
+p[role=status] { color: #137351 }
+@media(max-width: 600px) {
+  main.wrap { margin-top: 26px }
+  main > .row { align-items: flex-start; flex-direction: column; gap: 16px }
+  h1 { font-size: 27px }
+  footer,.toolbar { padding: 12px; gap: 6px }
+  footer label { width: 100% }
+  .fields { grid-template-columns: minmax(0,1fr) }
+}
+
+.right-menu { margin-left: auto; display: flex; gap: 4px }
+.right-menu a {
+  display: flex; align-items: center; gap: 7px; padding: 10px 14px;
+  border-radius: 9px; color: #c6d1ea; text-decoration: none;
+  font-size: 14px; letter-spacing: normal; font-weight: 600;
+}
+.right-menu a:hover { background: #26395a; color: white }
+.right-menu a.active { background: #3458df; color: white }
+.roles th:last-child, .roles td:last-child { white-space: normal; overflow-wrap: anywhere; text-align: left }
+@media (max-width: 640px) {
+  header .divider, header small { display: none }
+  .right-menu a { padding: 9px }
+}
+@media (max-width: 380px) {
+  .right-menu svg { display: none }
+}

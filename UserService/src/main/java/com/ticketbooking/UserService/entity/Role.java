@@ -13,8 +13,8 @@ import java.util.UUID;
 @Entity
 @Table(name = "role")
 @Getter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @RequiredArgsConstructor
+@NoArgsConstructor
 public class Role {
 
     @Id
@@ -22,6 +22,7 @@ public class Role {
     @Setter(AccessLevel.NONE)
     private UUID id;
 
+    @NonNull
     @NotNull
     @Column(
             nullable = false,
@@ -30,6 +31,8 @@ public class Role {
     @Enumerated(EnumType.STRING)
     private RoleType name;
 
+    @NonNull
+    @NotNull
     @Column(
             length = 255
     )
@@ -48,10 +51,6 @@ public class Role {
     )
     private Instant updatedAt;
 
-    public Role(RoleType name, String description) {
-        this.name = name;
-        this.description = description;
-    }
 
     public void updateUser(RoleType name, String description) {
         this.name = name;

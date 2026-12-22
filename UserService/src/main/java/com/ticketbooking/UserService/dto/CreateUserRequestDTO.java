@@ -1,8 +1,7 @@
 package com.ticketbooking.UserService.dto;
 
-
-import com.ticketbooking.UserService.entity.Address;
 import com.ticketbooking.UserService.enums.Gender;
+import com.ticketbooking.UserService.entity.Address;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
@@ -45,5 +44,6 @@ public class CreateUserRequestDTO {
     private Integer age;
 
     @Valid
+    @NotNull
     private Address address;
 }

@@ -4,7 +4,6 @@ import com.ticketbooking.UserService.dto.CreateRoleDTO;
 import com.ticketbooking.UserService.dto.UpdateRoleDTO;
 import com.ticketbooking.UserService.entity.Role;
 import com.ticketbooking.UserService.service.RoleService;
-import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -19,6 +18,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1/role")
 public class RoleController {
+
     private final RoleService roleService;
 
     public RoleController(RoleService roleService) {
@@ -47,22 +47,21 @@ public class RoleController {
             @RequestParam(defaultValue = "1") @Min(1) int page,
             @RequestParam(defaultValue = "20") @Min(10) @Max(100) int size
     ) {
-        return ResponseEntity.ok(roleService.getRolePage(page, size));
+        return ResponseEntity.ok(new PagedModel<>(roleService.getRolePage(page - 1, size)));
     }
 
-    @Transactional
     @PutMapping("/{id}")
-    public ResponseEntity<Role> updateRole(@PathVariable UUID id, @Valid @RequestBody UpdateRoleDTO roleDTO) {
+    public ResponseEntity<Role> updateRole(
+            @PathVariable UUID id,
+            @Valid @RequestBody UpdateRoleDTO roleDTO
+    ) {
         return ResponseEntity.ok(roleService.updateRole(id, roleDTO));
     }
 
-    @Transactional
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteRole(@PathVariable UUID id) {
-        //⚠️ Missing if roles are referenced by users Exception handling
         roleService.deleteRole(id);
         return ResponseEntity.noContent().build();
     }
-
 
 }

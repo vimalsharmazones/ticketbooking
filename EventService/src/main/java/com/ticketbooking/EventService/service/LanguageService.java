@@ -13,7 +13,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 @Service
@@ -42,6 +44,21 @@ public class LanguageService {
         return languageRepository.findAll(
                 PageRequest.of(page - 1, size)
         );
+    }
+
+    public List<Language> findLanguagesByIds(Set<UUID> ids) {
+        return languageRepository.findAllById(ids);
+    }
+
+    public List<Language> findLanguagesByIdsOrThrow(Set<UUID> ids) {
+        List<Language> languageList = languageRepository.findAllById(ids);
+        if (ids.size() != languageList.size()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "one or more ids of Languages not found"
+            );
+        }
+        return languageList;
     }
 
     public Optional<Language> getLanguageById(UUID id) {

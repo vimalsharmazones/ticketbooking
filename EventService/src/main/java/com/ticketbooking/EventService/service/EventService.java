@@ -8,7 +8,6 @@ import com.ticketbooking.EventService.entity.Language;
 import com.ticketbooking.EventService.mapper.EventMapper;
 import com.ticketbooking.EventService.repository.CategoryRepository;
 import com.ticketbooking.EventService.repository.EventRepository;
-import com.ticketbooking.EventService.repository.LanguageRepository;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -28,24 +27,24 @@ import java.util.UUID;
 public class EventService {
     private final PosterService posterService;
     private final EventRepository eventRepository;
-    private final CategoryRepository categoryRepository;
-    private final LanguageRepository languageRepository;
+    private final LanguageService languageService;
+    private final CategoryService categoryService;
 
     public EventService(
             PosterService posterService,
             EventRepository eventRepository,
-            CategoryRepository categoryRepository,
-            LanguageRepository languageRepository) {
+            LanguageService languageService,
+            CategoryService categoryService) {
         this.posterService = posterService;
         this.eventRepository = eventRepository;
-        this.categoryRepository = categoryRepository;
-        this.languageRepository = languageRepository;
+        this.languageService = languageService;
+        this.categoryService = categoryService;
     }
 
     @Transactional
     public EventResponse createEvent(CreateEventDTO dto) {
-        Category category = requireCategory(dto.categoryId());
-        List<Language> languageList = requireLanguages(dto.languageIds());
+        Category category = categoryService.getCategoryByIdOrElseThrow(dto.categoryId());
+        List<Language> languageList = languageService.findLanguagesByIdsOrThrow(dto.languageIds());
 
         Event event = EventMapper.toEntity(dto, category, languageList);
 
@@ -66,7 +65,10 @@ public class EventService {
     @Transactional
     public EventResponse updateEvent(UUID id, CreateEventDTO dto) {
         Event event = requireEvent(id);
-        EventMapper.updateEvent(event, dto, requireCategory(dto.categoryId()), requireLanguages(dto.languageIds()));
+        List<Language> languageList = languageService.findLanguagesByIds(dto.languageIds());
+        Category category = categoryService.getCategoryByIdOrElseThrow(dto.categoryId());
+
+        EventMapper.updateEvent(event, dto, category, languageList);
         if (dto.posterId() != null) {
             event.setEventPoster(posterService.get(dto.posterId()));
         }
@@ -95,18 +97,5 @@ public class EventService {
     private Event requireEvent(UUID id) {
         return eventRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found"));
-    }
-
-    private Category requireCategory(UUID id) {
-        return categoryRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found"));
-    }
-
-    private List<Language> requireLanguages(Set<UUID> ids) {
-        List<Language> languages = languageRepository.findAllById(ids);
-        if (languages.size() != ids.size()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "One or more languages not found");
-        }
-        return languages;
     }
 }

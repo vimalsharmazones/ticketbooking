@@ -47,7 +47,7 @@ public class CategoryService {
         return categoryRepository.findById(id);
     }
 
-    private Category getCategoryByIdOrElseThrow(UUID id) {
+    public Category getCategoryByIdOrElseThrow(UUID id) {
         return categoryRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
@@ -71,8 +71,8 @@ public class CategoryService {
     }
 
     @Transactional
-    public void  deleteCategory(UUID id) {
-  Category category = getCategoryByIdOrElseThrow(id);
+    public void deleteCategory(UUID id) {
+        Category category = getCategoryByIdOrElseThrow(id);
         try {
             categoryRepository.delete(category);
         } catch (DataIntegrityViolationException ex) {
@@ -81,5 +81,5 @@ public class CategoryService {
                     "CONFLICT"
             );
         }
-}
+    }
 }

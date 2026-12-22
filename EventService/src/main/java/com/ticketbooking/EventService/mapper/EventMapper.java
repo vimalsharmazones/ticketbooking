@@ -9,6 +9,8 @@ import com.ticketbooking.EventService.entity.Event;
 import com.ticketbooking.EventService.entity.Language;
 
 import java.util.Collection;
+import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class EventMapper {
@@ -30,12 +32,15 @@ public class EventMapper {
 
     public static EventResponse toResponse(Event event) {
         Category category = event.getCategory();
+        CategorySummary categorySummary = new CategorySummary(category.getId(), category.getName())
+        Set<LanguageSummary> languageSet = event.getLanguages().stream()
+                .map(language -> new LanguageSummary(language.getId(), language.getName()))
+                .collect(Collectors.toSet());
+
         return new EventResponse(
                 event.getId(), event.getTitle(), event.getDescription(),
-                new CategorySummary(category.getId(), category.getName()),
-                event.getLanguages().stream()
-                        .map(language -> new LanguageSummary(language.getId(), language.getName()))
-                        .collect(Collectors.toSet()),
+                categorySummary,
+                languageSet,
                 event.getDurationMinutes(), event.getAgeRestriction(),
                 event.getPostUrl(),
                 event.getCreatedAt(), event.getUpdatedAt()

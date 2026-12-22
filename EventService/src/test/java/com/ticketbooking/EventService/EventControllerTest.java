@@ -10,6 +10,7 @@ import com.ticketbooking.EventService.repository.LanguageRepository;
 import com.ticketbooking.EventService.service.EventService;
 import com.ticketbooking.EventService.controller.PosterController;
 import com.ticketbooking.EventService.repository.PosterRepository;
+import com.ticketbooking.EventService.service.LanguageService;
 import com.ticketbooking.EventService.service.PosterService;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -43,7 +44,7 @@ class EventControllerTest {
     static java.nio.file.Path directory;
     private final PosterService posters = new PosterService(images, directory.toString());
     private final MockMvc mvc = MockMvcBuilders.standaloneSetup(
-            new EventController(new EventService(posters, events, categories, languages)),
+            new EventController(new EventService(posters, events, categories, new LanguageService(languages))),
             new PosterController(posters)).build();
     private final UUID id = UUID.randomUUID();
     private final UUID categoryId = UUID.randomUUID();
@@ -125,7 +126,7 @@ class EventControllerTest {
         Event event = events.findById(id).orElseThrow();
         mvc.perform(get("/api/v1/event/{id}", id))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.durationMinutes").value(90));
-        PageRequest page = PageRequest.of(0, 20, Sort.by("createdAt", "id").descending());
+        PageRequest page = PageRequest.of(0, 20, Sort.by("createdAt", "title").descending());
         when(events.findAll(page)).thenReturn(new PageImpl<>(List.of(event), page, 1));
         mvc.perform(get("/api/v1/event")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.content[0].title").value("Show"));

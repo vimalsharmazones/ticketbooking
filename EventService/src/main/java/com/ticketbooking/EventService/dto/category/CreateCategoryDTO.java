@@ -1,4 +1,6 @@
 package com.ticketbooking.EventService.dto.category;
 
-public record CreateCategoryDTO() {
+import jakarta.validation.constraints.NotBlank;
+
+public record CreateCategoryDTO(@NotBlank String name) {
 }

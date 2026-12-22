@@ -1,4 +1,4 @@
-export const routes = { user: '/user', role: '/role' } as const
+export const routes = { user: '/user', role: '/role', language: '/language', category: '/category', event: '/event' } as const
 export const pageSizes = [5, 10, 20, 50, 100]
 export const defaultPageSize = 20
 export const noticeDuration = 5000

@@ -1,4 +1,9 @@
 package com.ticketbooking.EventService.dto;
 
-public class CreateLanguageDTO {
+import jakarta.persistence.Column;
+import jakarta.validation.constraints.NotBlank;
+
+public record CreateLanguageDTO(
+        @NotBlank String name
+) {
 }

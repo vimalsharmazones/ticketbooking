@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { RefreshCw, ShieldCheck } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
+import Table from '../components/Table'
 import { listRoles, type Role as RoleRecord } from '../services/roles'
 
 export default function Role() {
@@ -24,22 +25,14 @@ export default function Role() {
   return <main className="wrap">
     <h1>Role directory</h1>
     <p>View available roles and their descriptions.</p>
-    <section>
-      <div className="row toolbar">
-        <h2><ShieldCheck/> All roles {roles && <span className="count">{roles.length}</span>}</h2>
-        <button onClick={refresh} aria-label="Refresh roles" title="Refresh roles"><RefreshCw/></button>
-      </div>
-      {error ? <div className="center"><p role="alert">{error}</p><button onClick={refresh}>Try again</button></div>
-        : !roles ? <div className="center" role="status">Loading roles...</div>
-        : !roles.length ? <div className="center"><h2>No roles yet</h2></div>
-        : <div className="scroll">
-          <table className="roles">
-            <thead><tr><th>Role</th><th>Description</th></tr></thead>
-            <tbody>{roles.map(role => <tr key={role.id}>
-              <td><strong>{role.name}</strong></td><td>{role.description}</td>
-            </tr>)}</tbody>
-          </table>
-        </div>}
-    </section>
+    <Table
+      name="shieldcheck" icon={ShieldCheck} columns={['Role', 'Description']}
+      rows={roles}
+      error={error} refresh={refresh}
+    >
+      {role => <>
+        <td><strong>{role.name}</strong></td><td>{role.description}</td>
+      </>}
+    </Table>
   </main>
 }

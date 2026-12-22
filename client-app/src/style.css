@@ -17,7 +17,7 @@ h1,h2,p { margin: 0 }
 h1 { letter-spacing: -1.2px; font-size: 32px }
 h2 { font-size: 17px; letter-spacing: -.3px }
 p { margin-top: 4px; overflow-wrap: anywhere }
-button, input, select { font: inherit; color: inherit; background: white; border: 1px solid #dce2ed; border-radius: 8px; padding: 8px }
+button, input, select, textarea { font: inherit; color: inherit; background: white; border: 1px solid #dce2ed; border-radius: 8px; padding: 8px }
 button { display: inline-flex; justify-content: center; cursor: pointer; font-weight: 600; color: #53647e; gap: 7px }
 svg { height: 17px; width: 17px }
 button:hover { background: #edf2ff; color: #264ad0 }
@@ -25,7 +25,7 @@ button:disabled { opacity: .4; cursor: default }
 .primary,.danger { background: #3458df; border: none; color: white; padding: 11px 18px; white-space: nowrap }
 .primary:hover { background: #2545bf; color: white }
 .danger,.danger:hover { background: #be2845; color: white }
-section, dialog { background: white; border: 1px solid #e0e6f0; border-radius: 15px; box-shadow: 0 4px 16px #1d346207 }
+section, dialog, .side-menu { background: white; border: 1px solid #e0e6f0; border-radius: 15px; box-shadow: 0 4px 16px #1d346207 }
 section { margin-top: 28px; overflow: hidden }
 .toolbar, footer { padding: 16px 24px }
 .toolbar { border-bottom: 1px solid #edf0f5 }
@@ -69,19 +69,41 @@ p[role=status] { color: #137351 }
   .fields { grid-template-columns: minmax(0,1fr) }
 }
 
-.right-menu { margin-left: auto; display: flex; gap: 4px }
-.right-menu a {
+.workspace { display: grid; grid-template-columns: 174px minmax(0,1fr); gap: 24px; align-items: start }
+.workspace main { width: 100% }
+.side-menu {
+  position: sticky; top: 16px; margin-top: 48px; display: grid; gap: 4px;
+  padding: 8px;
+}
+.side-menu a {
   display: flex; align-items: center; gap: 7px; padding: 10px 14px;
-  border-radius: 9px; color: #c6d1ea; text-decoration: none;
+  border-radius: 9px; color: #53647e; text-decoration: none;
   font-size: 14px; letter-spacing: normal; font-weight: 600;
 }
-.right-menu a:hover { background: #26395a; color: white }
-.right-menu a.active { background: #3458df; color: white }
+.side-menu a:hover { background: #f5f7fb; color: #264ad0 }
+.side-menu a.active { background: #edf2ff; color: #3354cc; box-shadow: inset 3px 0 #3458df }
+.side-menu a:focus-visible { outline: 2px solid #3458df }
 .roles th:last-child, .roles td:last-child { white-space: normal; overflow-wrap: anywhere; text-align: left }
-@media (max-width: 640px) {
-  header .divider, header small { display: none }
-  .right-menu a { padding: 9px }
+@media (max-width: 800px) {
+  .workspace { width: 96%; grid-template-columns: 72px minmax(0,1fr); gap: 8px }
+  .side-menu { padding: 4px }
+  .side-menu a { flex-direction: column; padding: 10px 0; font-size: 12px; gap: 4px }
 }
-@media (max-width: 380px) {
-  .right-menu svg { display: none }
+@media (max-width: 600px) {
+  .side-menu { margin-top: 26px }
+  .toolbar h2 { flex-wrap: wrap; gap: 5px }
+  :is(.languages, .categories) td, :is(.languages, .categories) th { padding: 10px 6px }
+  :is(.languages, .categories) button { padding: 6px }
 }
+:is(.languages, .categories) td:first-child { white-space: normal; overflow-wrap: anywhere }
+.events td:nth-child(-n+3) { white-space: normal; overflow-wrap: anywhere; min-width: 110px }
+.event-details { overflow-wrap: anywhere }
+.event-details div { white-space: pre-wrap }
+.event-form { border: 0; margin: 0; padding: 0; min-width: 0 }
+.fields textarea { display: block; width: 100%; resize: vertical; margin-top: 4px; font-size: 14px; font-weight: 400 }
+.event-languages { min-width: 0; max-height: 145px; overflow: auto; border: 1px solid #dce2ed; border-radius: 8px }
+.event-languages label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 14px 4px 0; overflow-wrap: anywhere }
+.event-languages input { width: auto; height: auto; margin: 0; accent-color: #3458df }
+.event-title { display: flex; align-items: center; gap: 10px }
+.event-title img { width: 44px; height: 62px; object-fit: cover; border-radius: 5px }
+.event-preview { display: block; max-width: 100%; max-height: 240px; margin: 12px auto; border-radius: 8px }

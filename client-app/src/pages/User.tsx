@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Users, Plus, RefreshCw, Pencil, Trash2, ChevronLeft, ChevronRight, UserPlus } from 'lucide-react'
+import { Users, Plus, Pencil, Trash2, UserPlus } from 'lucide-react'
+import Table from '../components/Table'
 import { listUsers, type UserPage } from '../services/users'
 import { UserDialog, displayGender, type Action } from '../components/UserDialog'
 import { defaultPageSize, pageSizes, notices, noticeDuration, userColumns, dateLocale } from '../UTIL/constant'
@@ -42,39 +43,30 @@ export default function User() {
         <button className="primary" onClick={create}><Plus/> New user</button>
       </div>
       {notice && <p role="status">{notice}</p>}
-      <section>
-        <div className="row toolbar">
-          <h2><Users/> All users {result && <span className="count">{result.page.totalElements}</span>}</h2>
-          <button onClick={refresh} aria-label="Refresh users" title="Refresh users"><RefreshCw/></button>
-        </div>
-        {error ? <div className="center"><p role="alert">{error}</p><button onClick={refresh}>Try again</button></div>
-        : !result ? <div className="center" role="status">Loading users…</div>
-        : !result.content.length ? <div className="center">
+      <Table
+        name="users" icon={Users} columns={userColumns}
+        rows={result?.content} total={result?.page.totalElements}
+        error={error} refresh={refresh}
+        empty={<>
           <span className="art"><UserPlus/></span>
           <h2>No users yet</h2><p>Create your first account to see it here.</p>
           <button className="link" onClick={create}><Plus/>Create user</button>
-        </div> : <div className="scroll">
-          <table>
-            <thead><tr>{userColumns.map(title => <th key={title}>{title}</th>)}</tr></thead>
-            <tbody>{result.content.map(u => <tr key={u.id}>
-              <td><div className="person"><span className="avatar">{u.fullName[0].toUpperCase()}</span>
-                <div><strong>{u.fullName}</strong><small>{u.email}</small></div></div></td>
-              <td>{u.phoneNumber || '—'}</td><td>{displayGender(u.gender)}</td><td>{u.age ?? '—'}</td>
-              <td>{new Date(u.createdAt).toLocaleDateString(dateLocale, {dateStyle:'medium'})}</td>
-              <td><button aria-label={'Edit ' + u.fullName} onClick={() => setAction({ mode:'Edit', user:u })}><Pencil/></button>
-                <button className="remove" aria-label={'Delete ' + u.fullName} onClick={() => setAction({ mode:'Delete', user:u })}><Trash2/></button></td>
-            </tr>)}</tbody>
-          </table>
-        </div>}
-        <footer>
-          <label>Rows per page <select value={size} onChange={e => {setSize(Number(e.target.value)); setPage(0)}}>
-            {pageSizes.map(n => <option key={n}>{n}</option>)}
-          </select></label>
-          {result && result.page.totalPages > 0 && <span>Page {result.page.number + 1} of {result.page.totalPages}</span>}
-          <button disabled={!result || page === 0} aria-label="Previous page" onClick={() => setPage(page-1)}><ChevronLeft/></button>
-          <button disabled={!result || page+1 >= result.page.totalPages} aria-label="Next page" onClick={() => setPage(page+1)}><ChevronRight/></button>
-        </footer>
-      </section>
+        </>}
+        pagination={{
+          page: page + 1, pages: result?.page.totalPages, size, sizes: pageSizes,
+          onPage: next => setPage(next - 1),
+          onSize: next => { setSize(next); setPage(0) }
+        }}
+      >
+        {u => <>
+          <td><div className="person"><span className="avatar">{u.fullName[0].toUpperCase()}</span>
+            <div><strong>{u.fullName}</strong><small>{u.email}</small></div></div></td>
+          <td>{u.phoneNumber || '—'}</td><td>{displayGender(u.gender)}</td><td>{u.age ?? '—'}</td>
+          <td>{new Date(u.createdAt).toLocaleDateString(dateLocale, {dateStyle:'medium'})}</td>
+          <td><button aria-label={'Edit ' + u.fullName} onClick={() => setAction({ mode:'Edit', user:u })}><Pencil/></button>
+            <button className="remove" aria-label={'Delete ' + u.fullName} onClick={() => setAction({ mode:'Delete', user:u })}><Trash2/></button></td>
+        </>}
+      </Table>
     </main>
     {action && <UserDialog action={action} close={() => setAction(undefined)} done={() => {
       setNotice(notices[action.mode])

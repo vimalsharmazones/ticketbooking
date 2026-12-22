@@ -1,4 +1,6 @@
 package com.ticketbooking.EventService.dto;
 
-public record UpdateLanguageDTO() {
+import jakarta.validation.constraints.NotBlank;
+
+public record UpdateLanguageDTO(@NotBlank String name) {
 }

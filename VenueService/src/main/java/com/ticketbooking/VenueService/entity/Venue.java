@@ -86,5 +86,30 @@ public class Venue {
     )
     private Instant updatedAt;
 
+    public Venue(
+            String name, String description, VenueType venueType,
+            VenueAddress venueAddress, String contactNumber,
+            String email, Boolean active) {
+        this.name = name;
+        this.description = description;
+        this.venueType = venueType;
+        this.venueAddress = venueAddress;
+        this.contactNumber = contactNumber;
+        this.email  = email;
+        this.active = active;
+    }
+
+    public void  updateVenue(
+            String name, String description, VenueType venueType,
+            VenueAddress venueAddress, String contactNumber,
+            String email, Boolean active) {
+        this.name = name;
+        this.description = description;
+        this.venueType = venueType;
+        this.venueAddress = venueAddress;
+        this.contactNumber = contactNumber;
+        this.email  = email;
+        this.active = active;
+    }
 
 }

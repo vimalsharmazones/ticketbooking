@@ -37,7 +37,7 @@ public class VenueController {
     @GetMapping("/{id}")
     public ResponseEntity<Venue> getVenueById(@PathVariable UUID id) {
         return ResponseEntity.of(
-                venueService.getVenuePage(id)
+                venueService.getVenueById(id)
         );
     }
 
@@ -51,13 +51,13 @@ public class VenueController {
         return ResponseEntity.ok(venuePagedModel);
     }
 
-    @PostMapping("/{id}")
+    @RequestMapping(path = "/{id}", method = {RequestMethod.PUT, RequestMethod.POST})
     public ResponseEntity<Venue> updateVenue(@PathVariable UUID id, @Valid @RequestBody UpdateVenueRequestDTO dto) {
         return ResponseEntity.ok(venueService.updateVenue(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    public  ResponseEntity<Void> deleteVenue(@PathVariable UUID id) {
+    public ResponseEntity<Void> deleteVenue(@PathVariable UUID id) {
         venueService.deleteVenue(id);
         return ResponseEntity.noContent().build();
     }

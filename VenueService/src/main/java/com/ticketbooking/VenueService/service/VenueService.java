@@ -8,6 +8,7 @@ import com.ticketbooking.VenueService.repository.VenueRepository;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,7 +40,7 @@ public class VenueService {
         return venue;
     }
 
-    public Optional<Venue> getVenuePage(UUID id) {
+    public Optional<Venue> getVenueById(UUID id) {
         return this.venueRepository.findById(id);
     }
 
@@ -52,8 +53,8 @@ public class VenueService {
     }
 
     public Page<Venue> getVenuePage(int page, int size) {
-        PageRequest pageRequest = PageRequest.of(page - 1, size);
-        return  venueRepository.findAll(pageRequest);
+        PageRequest pageRequest = PageRequest.of(page - 1, size, Sort.by("createdAt", "id"));
+        return venueRepository.findAll(pageRequest);
     }
 
     @Transactional
@@ -74,6 +75,12 @@ public class VenueService {
     @Transactional
     public void deleteVenue(UUID id) {
         Venue venue = getVenueByIdOrThrow(id);
-        venueRepository.delete(venue);
+        try {
+            venueRepository.delete(venue);
+            venueRepository.flush();
+        } catch (DataIntegrityViolationException ex) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Cannot delete a venue with associated records", ex);
+        }
     }
 }

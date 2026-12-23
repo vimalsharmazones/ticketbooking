@@ -59,7 +59,8 @@ public class EventService {
 
     public Page<EventResponse> getEventPage(int page, int size) {
         PageRequest request = PageRequest.of(page - 1, size, Sort.by("createdAt", "title").descending());
-        return eventRepository.findAll(request).map(EventMapper::toResponse);
+        return eventRepository.findAll(request)
+                .map(EventMapper::toResponse);
     }
 
     @Transactional

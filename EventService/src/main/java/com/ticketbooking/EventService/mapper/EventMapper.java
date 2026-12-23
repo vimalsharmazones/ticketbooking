@@ -32,7 +32,7 @@ public class EventMapper {
 
     public static EventResponse toResponse(Event event) {
         Category category = event.getCategory();
-        CategorySummary categorySummary = new CategorySummary(category.getId(), category.getName())
+        CategorySummary categorySummary = new CategorySummary(category.getId(), category.getName());
         Set<LanguageSummary> languageSet = event.getLanguages().stream()
                 .map(language -> new LanguageSummary(language.getId(), language.getName()))
                 .collect(Collectors.toSet());

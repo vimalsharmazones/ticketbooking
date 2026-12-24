@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { CalendarDays, Languages, ShieldCheck, Tags, Users } from 'lucide-react'
+import { CalendarDays, Languages, MapPin, ShieldCheck, Tags, Users } from 'lucide-react'
 import { routes } from '../UTIL/constant'
 
 export default function SideMenu() {
@@ -9,5 +9,6 @@ export default function SideMenu() {
     <NavLink to={routes.language}><Languages aria-hidden/>Language</NavLink>
     <NavLink to={routes.category}><Tags aria-hidden/>Category</NavLink>
     <NavLink to={routes.event}><CalendarDays aria-hidden/>Event</NavLink>
+    <NavLink to={routes.venue}><MapPin aria-hidden/>Venue</NavLink>
   </nav>
 }

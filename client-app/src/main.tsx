@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Ticket } from 'lucide-react'
 import SideMenu from './components/SideMenu'
 import User from './pages/User'
+import Venue from './pages/Venue'
 import Role from './pages/Role'
 import EventPage from './pages/Event'
 import Category from './pages/Category'
@@ -21,6 +22,7 @@ createRoot(document.getElementById('root')!).render(
     <div className="workspace wrap">
       <SideMenu />
       <Routes>
+        <Route path={routes.venue} element={<Venue />} />
         <Route path={routes.user} element={<User />} />
         <Route path={routes.role} element={<Role />} />
         <Route path={routes.event} element={<EventPage />} />

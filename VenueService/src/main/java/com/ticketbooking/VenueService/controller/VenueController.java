@@ -51,7 +51,7 @@ public class VenueController {
         return ResponseEntity.ok(venuePagedModel);
     }
 
-    @RequestMapping(path = "/{id}", method = {RequestMethod.PUT, RequestMethod.POST})
+    @PutMapping("/{id}")
     public ResponseEntity<Venue> updateVenue(@PathVariable UUID id, @Valid @RequestBody UpdateVenueRequestDTO dto) {
         return ResponseEntity.ok(venueService.updateVenue(id, dto));
     }

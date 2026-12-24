@@ -10,7 +10,10 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
 import java.util.UUID;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -30,6 +33,41 @@ class VenueServiceApplicationTests {
              "venueAddress":{"addressLine1":"1 Main Road","city":"Pune","state":"Maharashtra"},
              "email":"plaza@example.com","active":true}
             """;
+
+    @Test
+    void batchCreatesVenuesInOrder(@Autowired WebApplicationContext context,
+                                   @Autowired VenueRepository venues) throws Exception {
+        MockMvc mvc = MockMvcBuilders.webAppContextSetup(context).build();
+        String second = BODY.replace("plaza@", "grand@").replace("Plaza", "Grand");
+        String result = mvc.perform(post(URL + "/batch").contentType(APPLICATION_JSON)
+                        .content("[" + BODY + "," + second + "]"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andReturn().getResponse().getContentAsString();
+        try {
+            var ids = new tools.jackson.databind.ObjectMapper().readValue(result, UUID[].class);
+            assertEquals("Plaza", venues.findById(ids[0]).orElseThrow().getName());
+            assertEquals("Grand", venues.findById(ids[1]).orElseThrow().getName());
+        } finally {
+            venues.deleteAll();
+        }
+    }
+
+    @Test
+    void batchRejectsInvalidInputAndRollsBackConflicts(@Autowired WebApplicationContext context,
+                                                       @Autowired VenueRepository venues) throws Exception {
+        MockMvc mvc = MockMvcBuilders.webAppContextSetup(context).build();
+        for (String input : new String[]{"[]", "[null]", "[" + BODY + "," + BODY.replace("Pune", "") + "]"}) {
+            mvc.perform(post(URL + "/batch").contentType(APPLICATION_JSON).content(input))
+                    .andExpect(status().isBadRequest());
+        }
+        String duplicate = IntStream.rangeClosed(0, 100)
+                .mapToObj(i -> BODY.replace("plaza@", "venue" + (i % 100) + "@"))
+                .collect(Collectors.joining(",", "[", "]"));
+        mvc.perform(post(URL + "/batch").contentType(APPLICATION_JSON).content(duplicate))
+                .andExpect(status().isConflict());
+        assertEquals(0, venues.count());
+    }
 
     @Test
     void venueLifecycle(@Autowired WebApplicationContext context,

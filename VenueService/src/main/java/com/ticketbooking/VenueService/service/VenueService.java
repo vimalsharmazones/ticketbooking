@@ -4,6 +4,7 @@ import com.ticketbooking.VenueService.dto.venue.CreateVenueRequestDTO;
 import com.ticketbooking.VenueService.dto.venue.UpdateVenueRequestDTO;
 import com.ticketbooking.VenueService.entity.Venue;
 import com.ticketbooking.VenueService.mapper.VenueMapper;
+import com.ticketbooking.VenueService.repository.VenueBatchRepository;
 import com.ticketbooking.VenueService.repository.VenueRepository;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -21,11 +23,22 @@ import java.util.UUID;
 public class VenueService {
 
     private final VenueRepository venueRepository;
+    private final VenueBatchRepository batchRepository;
 
     public VenueService(
-            VenueRepository venueRepository
+            VenueRepository venueRepository, VenueBatchRepository batchRepository
     ) {
         this.venueRepository = venueRepository;
+        this.batchRepository = batchRepository;
+    }
+
+    @Transactional
+    public List<UUID> createVenues(List<CreateVenueRequestDTO> venues) {
+        try {
+            return batchRepository.insertAll(venues);
+        } catch (DataIntegrityViolationException ex) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Conflict in venue batch", ex);
+        }
     }
 
     public Venue createVenue(CreateVenueRequestDTO dto) {

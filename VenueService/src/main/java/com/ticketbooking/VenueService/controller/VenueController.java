@@ -7,12 +7,15 @@ import com.ticketbooking.VenueService.service.VenueService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -32,6 +35,12 @@ public class VenueController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(venueService.createVenue(dto));
+    }
+
+    @PostMapping("/batch")
+    @ResponseStatus(HttpStatus.CREATED)
+    public List<UUID> createVenues(@RequestBody @NotEmpty List<@NotNull @Valid CreateVenueRequestDTO> venues) {
+        return venueService.createVenues(venues);
     }
 
     @GetMapping("/{id}")
